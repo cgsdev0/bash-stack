@@ -58,6 +58,11 @@ setup_project() {
 # Main script
 main() {
   TMP_DIR=$(mktemp -d)
+  if [ $? -ne 0 ]; then
+    # If mktemp fails, TMP_DIR will be empty, creating files in the wrong place and causing problems when we try to rm it
+  	echo "Error: Unable to create a temp directory!" 1>&2
+    exit 1
+  fi
 
   # Check if a project name is provided as an argument
   if [ -z "$1" ]; then
