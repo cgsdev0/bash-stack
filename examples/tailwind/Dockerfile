@@ -18,4 +18,5 @@ COPY . /app
 
 COPY --from=tailwind /app/build.css /app/static/tailwind.css
 
-CMD [ "/app/start.sh" ]
+WORKDIR /app
+CMD [ "./start.sh" ]

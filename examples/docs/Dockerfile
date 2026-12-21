@@ -8,4 +8,5 @@ EXPOSE 3000
 
 COPY . /app
 
-CMD [ "/app/start.sh" ]
+WORKDIR /app
+CMD [ "./start.sh" ]
